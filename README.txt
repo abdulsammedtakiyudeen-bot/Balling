@@ -1,14 +1,36 @@
-TAKI'S SOCCER 2027 — PWA package
+TAKI'S SOCCER 2027 — INSTALL PACKAGE
 
-INSTALL / HOST
-1. Upload the contents of this folder to the same directory on an HTTPS website.
-2. Make sure index.html, manifest.webmanifest, sw.js, and the icons/ folder stay together.
-3. Open the website in Chrome on Android.
-4. Tap the Install game button if it appears, or Chrome ⋮ > Install app / Add to Home screen.
-5. Launch Taki's Soccer from the new home-screen icon.
+FILES TO ADD/REPLACE IN THE ROOT OF THE EXISTING Balling REPOSITORY
+
+1. Add the three PNG files inside an "icons" folder:
+   icons/icon-192.png
+   icons/icon-512.png
+   icons/icon-512-maskable.png
+
+2. Replace manifest.webmanifest with the included file.
+
+3. Replace sw.js with the included file.
+
+4. Add install-prompt.js to the repository root.
+
+5. Make ONE small edit to the existing index.html:
+   Add this line immediately before </body>:
+   <script src="./install-prompt.js" defer></script>
+
+   Do not replace the existing index.html or delete its existing scripts/game code.
+   The current index already has its own PWA install button and service-worker
+   registration. This new script adds a welcome install dialog and manual
+   install instructions for browsers that do not expose the native prompt.
+
+QR / LINK BEHAVIOUR
+- The QR code must point to the published HTTPS site URL, not to a local file.
+- After GitHub Pages is enabled, use:
+  https://abdulsammedtakiyudeen-bot.github.io/Balling/
+- Scanning the QR opens the site. The install dialog then appears on that device.
+- The browser only permits a true one-tap native install prompt when its
+  installability requirements are met. Otherwise the dialog explains the
+  browser menu steps.
 
 IMPORTANT
-- PWA installation requires HTTPS (or localhost for testing).
-- Keep the file paths and folder names unchanged.
-- The service worker caches the game shell so it can open offline after the first successful load.
-- This package does not publish the game online; it is ready for you to upload to your hosting provider.
+- Keep the existing game code and its local saved progress.
+- GitHub Pages must be enabled and the site must use HTTPS.

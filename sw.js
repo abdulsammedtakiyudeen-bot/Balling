@@ -1,8 +1,9 @@
-const CACHE = "takis-soccer-2027-v1";
+const CACHE = "takis-soccer-2027-install-v2";
 const CORE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./install-prompt.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-512-maskable.png"
@@ -15,7 +16,9 @@ self.addEventListener("install", event => {
 
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))
+    )
   );
   self.clients.claim();
 });
