@@ -1,36 +1,21 @@
-TAKI'S SOCCER 2027 — INSTALL PACKAGE
+TAKI'S SOCCER 2027 — INSTALL PROMPT ICON FIX
 
-FILES TO ADD/REPLACE IN THE ROOT OF THE EXISTING Balling REPOSITORY
-
-1. Add the three PNG files inside an "icons" folder:
+1. In your GitHub repository, open the Balling folder (repository root).
+2. Create a folder named exactly: icons
+3. Upload all three PNG files from this ZIP into that icons folder.
+4. Keep the filenames exactly as shown:
    icons/icon-192.png
    icons/icon-512.png
    icons/icon-512-maskable.png
 
-2. Replace manifest.webmanifest with the included file.
+IMPORTANT:
+The install prompt image must use this exact relative path:
+<img src="./icons/icon-192.png" alt="Taki's Soccer app icon">
 
-3. Replace sw.js with the included file.
+If your install-prompt.js currently has a different image path, replace only that path with:
+./icons/icon-192.png
 
-4. Add install-prompt.js to the repository root.
+After committing, test this URL in Chrome:
+https://abdulsammedtakiyudeen-bot.github.io/Balling/icons/icon-192.png
 
-5. Make ONE small edit to the existing index.html:
-   Add this line immediately before </body>:
-   <script src="./install-prompt.js" defer></script>
-
-   Do not replace the existing index.html or delete its existing scripts/game code.
-   The current index already has its own PWA install button and service-worker
-   registration. This new script adds a welcome install dialog and manual
-   install instructions for browsers that do not expose the native prompt.
-
-QR / LINK BEHAVIOUR
-- The QR code must point to the published HTTPS site URL, not to a local file.
-- After GitHub Pages is enabled, use:
-  https://abdulsammedtakiyudeen-bot.github.io/Balling/
-- Scanning the QR opens the site. The install dialog then appears on that device.
-- The browser only permits a true one-tap native install prompt when its
-  installability requirements are met. Otherwise the dialog explains the
-  browser menu steps.
-
-IMPORTANT
-- Keep the existing game code and its local saved progress.
-- GitHub Pages must be enabled and the site must use HTTPS.
+The image should open by itself. If it does not, the files are not in the repository root's icons folder or GitHub Pages has not finished deploying.
